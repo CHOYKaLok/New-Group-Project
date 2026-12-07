@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Booking — Activity Reservation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      font-family: "DM Sans", sans-serif;
+      color: #17243b;
+      background: #f5f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --ink: #17243b;
+      --muted: #5e6b82;
+      --line: #dce3ef;
+      --blue: #4268e8;
+      --blue-dark: #3154cf;
+      --pale-blue: #eef2ff;
+      --surface: #fff;
+      --shadow: 0 18px 48px rgba(30, 50, 90, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #9cb0ff;
+      outline-offset: 2px;
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(380px, 1.05fr) minmax(420px, .95fr);
+      background: #fff;
+    }
+
+    .login-art {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      min-height: 650px;
+      padding: 42px 7vw 38px;
+      color: #fff;
+      background: radial-gradient(ellipse at 12% 10%, rgba(115, 153, 255, .8), transparent 38%),
+        linear-gradient(145deg, #263e91 0%, #355cc8 53%, #6385ea 100%);
+    }
+
+    .login-art::before,
+    .login-art::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 50%;
+    }
+
+    .login-art::before {
+      width: 540px;
+      height: 540px;
+      right: -180px;
+      top: 12%;
+    }
+
+    .login-art::after {
+      width: 360px;
+      height: 360px;
+      right: -88px;
+      top: 25%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: inherit;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 22px;
+    }
+
+    .brand-name {
+      font-size: 24px;
+    }
+
+    .art-copy {
+      z-index: 1;
+      max-width: 520px;
+      margin: auto 0;
+    }
+
+    .art-copy .eyebrow {
+      margin-bottom: 18px;
+      color: #dce5ff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .art-copy h1 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.14;
+      letter-spacing: -.05em;
+    }
+
+    .art-copy p {
+      max-width: 390px;
+      margin: 22px 0 0;
+      color: #e1e8ff;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .art-footer {
+      z-index: 1;
+      color: #d5dfff;
+      font-size: 13px;
+    }
+
+    .login-side {
+      display: grid;
+      place-items: center;
+      padding: 48px 30px;
+    }
+
+    .login-card {
+      width: min(100%, 440px);
+    }
+
+    .mobile-brand {
+      display: none;
+    }
+
+    .login-card h2 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: -.04em;
+    }
+
+    .login-subtitle {
+      margin: 0 0 34px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .form-field {
+      display: block;
+      margin: 0 0 22px;
+    }
+
+    .form-field>span {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      height: 56px;
+      padding: 0 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 16px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .form-field input::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(66, 104, 232, .15);
+      outline: 0;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 56px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(66, 104, 232, .2);
+      transition: .2s;
+    }
+
+    .primary-button:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .form-error {
+      min-height: 18px;
+      margin: -13px 0 10px;
+      color: #d14c58;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      display: flex;
+      align-items: center;
+      height: 78px;
+      padding: 0 max(28px, calc((100vw - 1180px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .95);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar .brand {
+      color: var(--ink);
+    }
+
+    .topbar .brand-mark {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .topbar-spacer {
+      flex: 1;
+    }
+
+    .welcome {
+      margin-right: 22px;
+      color: #526078;
+      font-size: 15px;
+    }
+
+    .welcome strong {
+      color: var(--ink);
+    }
+
+    .avatar-button {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #e9efff;
+      color: #3557c5;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .profile-wrap {
+      position: relative;
+    }
+
+    .profile-menu {
+      position: absolute;
+      top: 52px;
+      right: 0;
+      width: 190px;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-menu button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .profile-menu button:hover {
+      background: #f5f7fb;
+    }
+
+    .profile-menu .logout {
+      color: #d3515b;
+    }
+
+    .page-content {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 42px 0 64px;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+
+    .page-heading h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: -.04em;
+    }
+
+    .page-heading p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .section-label {
+      margin: 0 0 14px;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .dashboard-card {
+      display: flex;
+      min-height: 180px;
+      align-items: center;
+      gap: 20px;
+      padding: 28px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: inherit;
+      text-align: left;
+      box-shadow: 0 3px 12px rgba(30, 50, 90, .03);
+      transition: .2s;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      display: grid;
+      width: 60px;
+      height: 60px;
+      flex: 0 0 60px;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--pale-blue);
+      color: var(--blue);
+      font-size: 26px;
+    }
+
+    .card-icon.orange {
+      background: #fff4e8;
+      color: #df8b2b;
+    }
+
+    .card-icon.pink {
+      background: #fff0f2;
+      color: #dc6372;
+    }
+
+    .card-text {
+      flex: 1;
+    }
+
+    .card-text h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .card-text p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card-count {
+      display: block;
+      margin-top: 10px;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .card-arrow {
+      color: #94a3b8;
+      font-size: 22px;
+    }
+
+    .quick-panel {
+      margin-top: 36px;
+      padding: 28px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .quick-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .quick-panel h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .text-button {
+      border: 0;
+      padding: 0;
+      background: none;
+      color: var(--blue);
+      font-size: inherit;
+      font-weight: 700;
+    }
+
+    .mini-booking {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .date-tile {
+      display: grid;
+      width: 56px;
+      height: 58px;
+      align-content: center;
+      border-radius: 12px;
+      background: #f1f5f9;
+      text-align: center;
+    }
+
+    .date-tile strong {
+      font-size: 18px;
+      color: #1e293b;
+    }
+
+    .date-tile span {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .booking-info {
+      flex: 1;
+    }
+
+    .booking-info strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+
+    .booking-info span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status-pill {
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #eef2ff;
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-pill.upcoming {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .status-pill.ongoing {
+      background: #fff4e8;
+      color: #d97706;
+    }
+
+    .status-pill.checked {
+      background: #e9f7ef;
+      color: #16a34a;
+    }
+
+    .status-pill.missed {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .content-panel {
+      overflow: hidden;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(30, 50, 90, .03);
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .back-button {
+      padding: 10px 16px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .search-input {
+      width: min(320px, 100%);
+      height: 44px;
+      margin-left: auto;
+      padding: 0 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .data-table th {
+      padding: 16px 20px;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 18px 20px;
+      border-top: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .small-button {
+      padding: 9px 14px;
+      border: 2px solid #dce4ff;
+      border-radius: 8px;
+      background: #f3f6ff;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .small-button.fav {
+      border: 0;
+      background: none;
+      color: #cbd5e1;
+      font-size: 20px;
+    }
+
+    .small-button.fav.active {
+      color: #f59e0b;
+    }
+
+    .empty-state {
+      padding: 60px 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-size: 17px;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      right: 24px;
+      bottom: 24px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: #1e293b;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: .2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .login-page {
+        grid-template-columns: 1fr;
+      }
+
+      .login-art {
+        display: none;
+      }
+
+      .login-side {
+        min-height: 100vh;
+        padding: 32px 24px;
+      }
+
+      .mobile-brand {
+        display: inline-flex;
+        margin-bottom: 40px;
+        color: var(--ink);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="app"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, query, where, onSnapshot, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "your-project.firebaseapp.com",
+      projectId: "your-project-id",
+      storageBucket: "your-project.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:000000000000"
+    };
+    const appFirebase = initializeApp(firebaseConfig);
+    const db = getFirestore(appFirebase);
+
+    const app = document.querySelector("#app");
+    const toast = document.querySelector("#toast");
+
+    let activities = [];
+    let allBookingsMap = {};
+    let myBookings = [];
+    let allWalkinsMap = {};
+    let currentHistoryFilter = "all";
+    let currentActivityFilter = "all";
+    let activitySearchQuery = "";
+
+    let currentPage = "dashboard";
+    let detailReturnPage = "activities";
+    let selectedActivityId = null;
+    let menuOpen = false;
+    let toastTimer;
+    const favoriteIds = new Set();
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function brand(extraClass = "") {
+      return `<div class="brand ${extraClass}"><span class="brand-mark">B</span><span class="brand-name">Booking</span></div>`;
+    }
+
+    function renderActivityMedia(iconStr, isLarge = false) {
+      const val = typeof iconStr === "string" ? iconStr.trim() : "";
+      if (val && (val.startsWith("data:image") || val.startsWith("http://") || val.startsWith("https://"))) {
+        const style = isLarge
+          ? "width:100%; max-height:280px; object-fit:cover; border-radius:16px; border:1px solid #e2e8f0; display:block;"
+          : "width:48px; height:48px; object-fit:cover; border-radius:10px; border:1px solid #e2e8f0; display:block;";
+        return `<img src="${val}" alt="Activity Image" style="${style}" />`;
+      }
+      return val || "✦";
+    }
+
+    function getBookingMediaValue(booking) {
+      const matchedAct = activities.find(a => String(a.id) === String(booking?.ActivityID));
+      return matchedAct?.icon || matchedAct?.img || booking?.icon || booking?.img || "✦";
+    }
+
+    function updateActivitiesQuota() {
+      activities.forEach(act => {
+        const bookedCount = Number(allBookingsMap[act.id]) || 0;
+        const walkinCount = Number(allWalkinsMap[act.id]) || 0;
+        const initBook = Number(act.initialQuota) || 0;
+        const initWalk = Number(act.initialWalkinQuota) || 0;
+
+        act.bookingQuota = Math.max(0, initBook - bookedCount);
+        act.walkinQuota = Math.max(0, initWalk - walkinCount);
+      });
+    }
+
+    // --- 24-Hour Session Expiration Check ---
+    window.addEventListener('DOMContentLoaded', () => {
+      const maxSessionDuration = 24 * 60 * 60 * 1000;;
+      let loginTime = sessionStorage.getItem("user-loginTime");
+
+      if (!loginTime && sessionStorage.getItem("booking-user")) {
+        loginTime = Date.now();
+        sessionStorage.setItem("user-loginTime", loginTime);
+      }
+
+      setInterval(() => {
+        const currentUser = sessionStorage.getItem("booking-user");
+        const currentLoginTime = sessionStorage.getItem("user-loginTime");
+
+        if (currentUser && currentLoginTime) {
+          if ((Date.now() - parseInt(currentLoginTime)) > maxSessionDuration) {
+            alert("Session expired after 24 hours. Please log in again.");
+            sessionStorage.removeItem("booking-user");
+            sessionStorage.removeItem("user-loginTime");
+            renderRoleSelection();
+          }
+        }
+      }, 30 * 1000);
+    });
+
+    function initRealtimeSync() {
+      const currentUser = sessionStorage.getItem("booking-user");
+      if (!currentUser) return;
+
+      onSnapshot(collection(db, "bookings"), (snapshot) => {
+        allBookingsMap = {};
+        myBookings = [];
+
+        snapshot.forEach((docSnap) => {
+          const bData = docSnap.data();
+          const actId = bData.ActivityID;
+
+          if (actId) {
+            allBookingsMap[actId] = (allBookingsMap[actId] || 0) + 1;
+          }
+
+          if (bData.CustomerID === currentUser) {
+            myBookings.push({ id: docSnap.id, ...bData });
+          }
+        });
+
+        updateActivitiesQuota();
+        refreshCurrentView();
+      });
+
+      onSnapshot(collection(db, "walkins"), (snapshot) => {
+        allWalkinsMap = {};
+        snapshot.forEach((docSnap) => {
+          const wData = docSnap.data();
+          const actId = wData.ActivityID;
+          if (actId) {
+            allWalkinsMap[actId] = (allWalkinsMap[actId] || 0) + 1;
+          }
+        });
+        updateActivitiesQuota();
+        refreshCurrentView();
+      });
+
+      onSnapshot(collection(db, "activities"), (snapshot) => {
+        activities = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const actId = docSnap.id;
+
+          const initialQuota = Number(data.BookingQuota ?? data.bookingQuota) || 20;
+          const bookedCount = Number(allBookingsMap[actId]) || 0;
+          const remainingQuota = Math.max(0, initialQuota - bookedCount);
+
+          const initialWalkinQuota = Number(data.WalkinQuota ?? data.walkinQuota) || 0;
+          const walkinCount = Number(allWalkinsMap[actId]) || 0;
+          const remainingWalkinQuota = Math.max(0, initialWalkinQuota - walkinCount);
+
+          activities.push({
+            id: actId,
+            title: data.Name || data.title || "Untitled",
+            description: data.Desc || data.description || "",
+            date: data.date || "2026-11-01",
+            time: data.timeSlot || "14:00 - 16:00",
+            place: data.location || data.place || "",
+            category: data.category || "Experience",
+            icon: data.img || "✦",
+            initialQuota: initialQuota,
+            bookingQuota: remainingQuota,
+            initialWalkinQuota: initialWalkinQuota,
+            walkinQuota: remainingWalkinQuota,
+            deadline: data.Deadline || "",
+            status: data.status || "Open"
+          });
+        });
+
+        updateActivitiesQuota();
+        refreshCurrentView();
+      });
+    }
+
+    function refreshCurrentView() {
+      if (currentPage === "dashboard") renderDashboard();
+      else if (currentPage === "activities") renderActivitiesView();
+      else if (currentPage === "history") renderHistoryTable();
+      else if (currentPage === "favorites") renderTable("favorites", activities.filter(a => favoriteIds.has(a.id)));
+      else if (currentPage === "detail" && selectedActivityId) {
+        const act = activities.find(a => a.id === selectedActivityId);
+        if (act) renderDetail(act, detailReturnPage);
+      }
+    }
+
+    function renderRoleSelection() {
+      currentPage = "roleSelect";
+      app.innerHTML = `
+          <section class="login-page">
+            <aside class="login-art">
+              ${brand()}
+              <div class="art-copy">
+                <div class="eyebrow">Make time for what you love</div>
+                <h1>Select Portal, <br>Start Your Journey.</h1>
+                <p>Explore wonderful activities or manage your bookings with ease.</p>
+              </div>
+              <div class="art-footer">© 2026 Booking System. All rights reserved.</div>
+            </aside>
+            <section class="login-side">
+              <div class="login-card">
+                ${brand("mobile-brand")}
+                <h2>Select Portal</h2>
+                <p class="login-subtitle">Please choose whether to login as Customer or Staff.</p>
+                <div style="display:flex; flex-direction:column; gap:18px; margin: 24px 0;">
+                  <button class="primary-button" type="button" id="btn-customer-login" style="background:#4268e8;">
+                    👤 Customer Portal
+                  </button>
+                  <button class="primary-button" type="button" id="btn-staff-login" style="background:#314fa9;">
+                    🛡️ Staff Portal
+                  </button>
+                </div>
+              </div>
+            </section>
+          </section>`;
+
+      document.querySelector("#btn-customer-login").addEventListener("click", renderLogin);
+      document.querySelector("#btn-staff-login").addEventListener("click", () => {
+        window.location.href = "../staff/index.html";
+      });
+    }
+
+    function renderLogin() {
+      currentPage = "login";
+      app.innerHTML = `
+          <section class="login-page">
+            <aside class="login-art">
+              ${brand()}
+              <div class="art-copy">
+                <div class="eyebrow">Customer Portal</div>
+                <h1>Bring Your Favorite <br>Activities Into Daily Life.</h1>
+              </div>
+              <div class="art-footer">© 2026 Booking System.</div>
+            </aside>
+            <section class="login-side">
+              <div class="login-card">
+                <button class="text-button" type="button" id="back-to-roles" style="margin-bottom:20px; font-size:15px;">← Back to Role Selection</button>
+                <h2>Welcome Back</h2>
+                <p class="login-subtitle">Please enter your account details to sign in.</p>
+                <form id="login-form" novalidate>
+                  <label class="form-field">
+                    <span>Username</span>
+                    <input id="username" name="username" placeholder="Enter username" required />
+                  </label>
+                  <label class="form-field">
+                    <span>Password</span>
+                    <input id="password" name="password" type="password" placeholder="Enter password" required />
+                  </label>
+                  <div id="form-error" class="form-error" role="alert"></div>
+                  <button class="primary-button" type="submit">Sign In →</button>
+                </form>
+                <div style="margin-top:24px; text-align:center; font-size:15px;">
+                  Don't have an account? <button type="button" id="go-to-register" class="text-button">Register Now</button>
+                </div>
+              </div>
+            </section>
+          </section>`;
+
+      document.querySelector("#back-to-roles").addEventListener("click", renderRoleSelection);
+      document.querySelector("#go-to-register").addEventListener("click", renderRegister);
+
+      document.querySelector("#login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const username = document.querySelector("#username").value.trim();
+        const password = document.querySelector("#password").value.trim();
+        const error = document.querySelector("#form-error");
+
+        try {
+          const q = query(collection(db, "customers"), where("Username", "==", username), where("Password", "==", password));
+          const querySnapshot = await getDocs(q);
+
+          if (!querySnapshot.empty) {
+            sessionStorage.setItem("booking-user", username);
+            sessionStorage.setItem("user-loginTime", Date.now());
+            showToast("Login Successful!");
+            initRealtimeSync();
+
+            const targetActivityId = sessionStorage.getItem("target-activity");
+            if (targetActivityId) {
+              sessionStorage.removeItem("target-activity");
+              try {
+                const docRef = doc(db, "activities", targetActivityId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                  const data = docSnap.data();
+                  const act = {
+                    id: docSnap.id,
+                    title: data.Name || data.title,
+                    description: data.Desc || data.description,
+                    date: data.date || "2026-11-01",
+                    time: data.timeSlot || "14:00 - 16:00",
+                    place: data.location || data.place,
+                    category: data.category || "Experience",
+                    icon: data.img || "✦",
+                    initialQuota: Number(data.BookingQuota ?? data.bookingQuota) || 20,
+                    bookingQuota: Number(data.BookingQuota ?? data.bookingQuota) || 20,
+                    initialWalkinQuota: Number(data.WalkinQuota ?? data.walkinQuota) || 0,
+                    walkinQuota: Number(data.WalkinQuota ?? data.walkinQuota) || 0,
+                    deadline: data.Deadline || "",
+                    status: data.status || "Open"
+                  };
+                  renderDetail(act, "activities");
+                  return;
+                }
+              } catch (e) {
+                console.error("Failed to load target activity", e);
+              }
+            }
+            renderDashboard();
+          } else {
+            error.textContent = "Invalid username or password.";
+          }
+        } catch (e) {
+          error.textContent = "Database connection error.";
+        }
+      });
+    }
+
+    function renderRegister() {
+      currentPage = "register";
+      app.innerHTML = `
+          <section class="login-page">
+            <aside class="login-art">
+              ${brand()}
+              <div class="art-copy">
+                <div class="eyebrow">Create Account</div>
+                <h1>Start Your Amazing Experience Journey.</h1>
+              </div>
+              <div class="art-footer">© 2026 Booking System.</div>
+            </aside>
+            <section class="login-side">
+              <div class="login-card">
+                <button class="text-button" type="button" id="back-to-login" style="margin-bottom:20px; font-size:15px;">← Back to Sign In</button>
+                <h2>Create Account</h2>
+                <p class="login-subtitle">Fill in the details below to register.</p>
+                <form id="register-form" novalidate>
+                  <label class="form-field">
+                    <span>Username</span>
+                    <input id="reg-username" name="username" placeholder="Choose a username" required />
+                  </label>
+                  <label class="form-field">
+                    <span>Email Address</span>
+                    <input id="reg-email" name="email" type="email" placeholder="example@email.com" required />
+                  </label>
+                  <label class="form-field">
+                    <span>Password</span>
+                    <input id="reg-password" name="password" type="password" placeholder="Create password" required />
+                  </label>
+                  <label class="form-field">
+                    <span>Confirm Password</span>
+                    <input id="reg-confirm-password" name="confirmPassword" type="password" placeholder="Confirm password" required />
+                  </label>
+                  <div id="reg-form-error" class="form-error" role="alert"></div>
+                  <button class="primary-button" type="submit">Complete Registration →</button>
+                </form>
+              </div>
+            </section>
+          </section>`;
+
+      document.querySelector("#back-to-login").addEventListener("click", renderLogin);
+
+      document.querySelector("#register-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const username = document.querySelector("#reg-username").value.trim();
+        const email = document.querySelector("#reg-email").value.trim();
+        const password = document.querySelector("#reg-password").value;
+        const confirmPassword = document.querySelector("#reg-confirm-password").value;
+        const error = document.querySelector("#reg-form-error");
+
+        if (!username || !email || !password || !confirmPassword) {
+          error.textContent = "Please fill in all fields.";
+          return;
+        }
+        if (password !== confirmPassword) {
+          error.textContent = "Passwords do not match.";
+          return;
+        }
+
+        try {
+          const q = query(collection(db, "customers"), where("Username", "==", username));
+          const querySnapshot = await getDocs(q);
+
+          if (!querySnapshot.empty) {
+            error.textContent = "Username already exists.";
+            return;
+          }
+
+          await addDoc(collection(db, "customers"), {
+            Username: username,
+            Email: email,
+            Password: password,
+            createdAt: new Date()
+          });
+
+          showToast("Registration successful! Please sign in.");
+          setTimeout(() => { renderLogin(); }, 1500);
+        } catch (e) {
+          error.textContent = "Registration failed. Please try again.";
+        }
+      });
+    }
+
+    function header() {
+      const user = sessionStorage.getItem("booking-user") || "User";
+      return `<header class="topbar">
+          ${brand()}
+          <div class="topbar-spacer"></div>
+          <span class="welcome">Hello, <strong>${user}</strong></span>
+          <div class="profile-wrap">
+            <button class="avatar-button" type="button" data-action="menu">U</button>
+            ${menuOpen ? `<div class="profile-menu">
+              <button class="logout" type="button" data-action="logout">Sign Out</button>
+            </div>` : ""}
+          </div>
+        </header>`;
+    }
+
+    function frame(content, title, subtitle = "") {
+      app.innerHTML = `<div class="app-shell">${header()}<section class="page-content">
+          <div class="page-heading"><div><h1>${title}</h1>${subtitle ? `<p>${subtitle}</p>` : ""}</div></div>${content}
+        </section></div>`;
+    }
+
+    function dashboardCard(icon, color, title, description, count, page, isHero = false) {
+      const heroStyle = isHero ? "grid-column: 1 / -1; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #3b82f6;" : "";
+      return `<button class="dashboard-card" type="button" data-page="${page}" style="${heroStyle}">
+          <span class="card-icon ${color}">${icon}</span>
+          <span class="card-text">
+            <h3 style="${isHero ? 'font-size: 1.35rem; color: #1e40af;' : ''}">${title}</h3>
+            <p>${description}</p>
+            <span class="card-count" style="${isHero ? 'color: #2563eb; font-weight: bold; font-size:15px;' : ''}">${count}</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">›</span>
+        </button>`;
+    }
+
+    function getValidActivitiesCount() {
+      const todayStr = new Date().toISOString().split('T')[0];
+      const valid = activities.filter(act => !act.date || act.date >= todayStr);
+      return { netCount: valid.length, total: activities.length, expired: activities.length - valid.length };
+    }
+
+    function getBookingDisplayStatus(booking) {
+      const rawStatus = String(booking?.Status ?? booking?.status ?? "").trim();
+      const lower = rawStatus.toLowerCase();
+
+      // 1. 優先以 staff 後台更新的狀態為準
+      if (booking?.checkedIn === true || lower === "checked in" || lower === "checked_in" || rawStatus === "已簽到") {
+        return "Checked In";
+      }
+      if (lower === "missed" || lower === "no-show" || lower === "no show" || rawStatus === "未出席") {
+        return "Missed";
+      }
+      if (lower === "ongoing" || rawStatus === "進行中") {
+        return "Ongoing";
+      }
+      if (lower === "upcoming" || rawStatus === "即將開始") {
+        return "Upcoming";
+      }
+      if (lower === "cancelled" || lower === "canceled" || rawStatus === "已取消") {
+        return "Cancelled";
+      }
+      if (!booking.date) return booking.Status || "Confirmed";
+
+      const now = new Date();
+      const actDate = new Date(`${booking.date}T00:00:00`);
+      const actEndDate = new Date(`${booking.date}T23:59:59`);
+
+      if (now > actEndDate) {
+        if (booking.checkedIn === true || booking.Status === "已簽到" || booking.Status === "Checked In") {
+          return "Checked In";
+        } else {
+          return "Missed";
+        }
+      }
+
+
+      const todayDate = new Date(now.toDateString());
+      if (actDate.getTime() === todayDate.getTime() && now >= actDate) {
+        if (booking.checkedIn === true || booking.Status === "已簽到" || booking.Status === "Checked In") {
+          return "Checked In";
+        }
+        return "Ongoing";
+      }
+
+      const diffTime = actDate - todayDate;
+      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays >= 0 && diffDays <= 2) {
+        return "Upcoming";
+      }
+
+      return booking.Status || "Confirmed";
+    }
+
+    function renderDashboard() {
+      currentPage = "dashboard";
+
+      const now = new Date();
+      const todayDate = new Date(now.toDateString());
+      const oneWeekLater = new Date();
+      oneWeekLater.setDate(todayDate.getDate() + 7);
+
+      const weekBookings = myBookings.filter(booking => {
+        if (!booking.date) return false;
+        const bDate = new Date(`${booking.date}T00:00:00`);
+        return bDate >= todayDate && bDate <= oneWeekLater;
+      });
+
+      const quickRows = weekBookings.map((booking) => {
+        const displayStatus = getBookingDisplayStatus(booking);
+        const pillClass =
+          displayStatus === "Checked In" ? "checked" :
+            displayStatus === "Missed" ? "missed" :
+              displayStatus === "Upcoming" ? "upcoming" :
+                displayStatus === "Ongoing" ? "ongoing" : "";
+
+        const mediaVal = getBookingMediaValue(booking);
+
+        return `<div class="mini-booking">
+          <span style="font-size:22px; width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; background:#f1f5f9; border-radius:10px; overflow:hidden; flex-shrink:0;">
+            ${renderActivityMedia(mediaVal, false)}
+          </span>
+          <div class="booking-info"><strong>${booking.activityName}</strong><span>${booking.date || '—'} · ${booking.timeSlot || ''}</span></div>
+          <span class="status-pill ${pillClass}">${displayStatus}</span>
+        </div>`;
+      }).join("");
+
+      const stats = getValidActivitiesCount();
+
+      frame(`<p class="section-label">Quick Navigation</p>
+          <div class="dashboard-grid">
+            ${dashboardCard("✦", "brand-hero", "🔥 Explore Activities", "Discover featured experiences and book your schedule instantly.", `Active Activities: ${stats.netCount} `, "activities", true)}
+            ${dashboardCard("▤", "orange", "Booking History", "View and filter all your reservation records.", `${myBookings.length} Total Records`, "history")}
+            ${dashboardCard("♥", "pink", "My Favorites", "Quickly access your saved favorite activities.", `${favoriteIds.size} Saved`, "favorites")}
+          </div>
+          <section class="quick-panel">
+            <div class="quick-panel-head"><h2>📅 Upcoming Activities (Next 7 Days)</h2><button class="text-button" type="button" data-page="history">View All History →</button></div>
+            ${quickRows || '<p style="color:#64748b; font-size:15px; padding:12px 0;">No upcoming bookings in the next 7 days.</p>'}
+          </section>`, "Hello, " + (sessionStorage.getItem("booking-user") || "User"), "Ready to schedule a new experience today?");
+    }
+
+    function dateLabel(date) {
+      return date ? new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "2-digit" }) : "—";
+    }
+
+    function isDeadlinePassed(deadlineStr) {
+      if (!deadlineStr || deadlineStr === "—") return false;
+      const now = new Date();
+      const deadline = new Date(deadlineStr);
+      return now >= deadline;
+    }
+
+    function renderActivitiesView() {
+      currentPage = "activities";
+      const now = new Date();
+      const todayStr = now.toISOString().split('T')[0];
+
+      const filteredList = activities.filter(activity => {
+        if (activitySearchQuery && !activity.title.toLowerCase().includes(activitySearchQuery.toLowerCase())) {
+          return false;
+        }
+        if (!activity.date) return true;
+        const actDate = new Date(`${activity.date}T00:00:00`);
+        const todayDate = new Date(`${todayStr}T00:00:00`);
+
+        if (currentActivityFilter === "today") {
+          return activity.date === todayStr;
+        } else if (currentActivityFilter === "7days") {
+          const limitDate = new Date();
+          limitDate.setDate(todayDate.getDate() + 7);
+          return actDate >= todayDate && actDate <= limitDate;
+        } else if (currentActivityFilter === "30days") {
+          const limitDate = new Date();
+          limitDate.setDate(todayDate.getDate() + 30);
+          return actDate >= todayDate && actDate <= limitDate;
+        }
+        return true;
+      });
+
+      const rows = filteredList.length === 0
+        ? `<tr><td colspan="6"><div class="empty-state"><strong>No activities found</strong></div></td></tr>`
+        : filteredList.map((activity) => {
+          const passed = isDeadlinePassed(activity.deadline);
+          return `<tr>
+                <td>${dateLabel(activity.date)}</td>
+                <td style="display:flex; align-items:center; gap:12px;">
+                  <span style="font-size:26px; width:48px; height:48px; display:flex; align-items:center; justify-content:center; background:#f1f5f9; border-radius:10px; overflow:hidden; flex-shrink:0;">${renderActivityMedia(activity.icon, false)}</span>
+                  <div>
+                    <strong>${activity.title}</strong>
+                    <div style="font-size:13px; color:#64748b;">
+                      Booking Left: ${activity.bookingQuota} · Walk-in Left: ${activity.walkinQuota}
+                      ${passed ? '<span style="color:#ef4444; margin-left:6px;">(Deadline Passed)</span>' : ''}
+                    </div>
+                  </div>
+                </td>
+                <td>${activity.time}</td>
+                <td>${activity.place}</td>
+                <td><button class="small-button" type="button" data-detail="${activity.id}" data-return-to="activities">Details</button></td>
+                <td><button class="small-button fav ${favoriteIds.has(activity.id) ? "active" : ""}" type="button" data-favorite="${activity.id}">♥</button></td>
+              </tr>`;
+        }).join("");
+
+      const content = `
+          <section class="content-panel">
+            <div class="panel-toolbar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+              <button class="back-button" type="button" data-page="dashboard">← Back</button>
+              
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" data-act-filter="all" class="small-button" style="${currentActivityFilter === 'all' ? 'background:#3b82f6; color:#fff;' : ''}">All</button>
+                <button type="button" data-act-filter="today" class="small-button" style="${currentActivityFilter === 'today' ? 'background:#3b82f6; color:#fff;' : ''}">Today</button>
+                <button type="button" data-act-filter="7days" class="small-button" style="${currentActivityFilter === '7days' ? 'background:#3b82f6; color:#fff;' : ''}">Next 7 Days</button>
+                <button type="button" data-act-filter="30days" class="small-button" style="${currentActivityFilter === '30days' ? 'background:#3b82f6; color:#fff;' : ''}">Next 30 Days</button>
+              </div>
+
+              <input class="search-input" id="activity-search-input" value="${activitySearchQuery}" placeholder="Search activity..." />
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Date</th><th>Activity Name</th><th>Time</th><th>Location</th><th>Action</th><th>Favorite</th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </section>
+        `;
+
+      frame(content, "Explore Activities");
+
+      const searchInputEl = document.querySelector("#activity-search-input");
+      if (searchInputEl) {
+        searchInputEl.addEventListener("input", (e) => {
+          activitySearchQuery = e.target.value.trim();
+          renderActivitiesView();
+        });
+        searchInputEl.focus();
+        searchInputEl.setSelectionRange(searchInputEl.value.length, searchInputEl.value.length);
+      }
+    }
+
+    function renderTable(page, list) {
+      currentPage = page;
+      let rows = !list.length ? `<tr><td colspan="6"><div class="empty-state"><strong>No saved favorites yet</strong></div></td></tr>` :
+        list.map((activity) => `<tr>
+            <td>${dateLabel(activity.date)}</td>
+            <td style="display:flex; align-items:center; gap:12px;">
+              <span style="font-size:26px; width:48px; height:48px; display:flex; align-items:center; justify-content:center; background:#f1f5f9; border-radius:10px; overflow:hidden; flex-shrink:0;">${renderActivityMedia(activity.icon, false)}</span>
+              <div><strong>${activity.title}</strong><div style="font-size:13px; color:#64748b;">Remaining Slots: ${activity.bookingQuota}</div></div>
+            </td>
+            <td>${activity.time}</td>
+            <td>${activity.place}</td>
+            <td><button class="small-button" type="button" data-detail="${activity.id}" data-return-to="favorites">Details</button></td>
+            <td><button class="small-button fav ${favoriteIds.has(activity.id) ? "active" : ""}" type="button" data-favorite="${activity.id}">♥</button></td>
+          </tr>`).join("");
+
+      frame(`<section class="content-panel">
+          <div class="panel-toolbar"><button class="back-button" type="button" data-page="dashboard">← Back</button></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Date</th><th>Activity Name</th><th>Time</th><th>Location</th><th>Action</th><th>Favorite</th></tr></thead><tbody>${rows}</tbody></table></div>
+        </section>`, "My Favorites");
+    }
+
+    function renderHistoryTable() {
+      currentPage = "history";
+      const now = new Date();
+      const filteredList = myBookings.filter(booking => {
+        if (!booking.date) return false;
+        const bDate = new Date(`${booking.date}T00:00:00`);
+        if (currentHistoryFilter === "7days") {
+          const limitDate = new Date(); limitDate.setDate(now.getDate() + 7);
+          return bDate >= new Date(now.toDateString()) && bDate <= limitDate;
+        } else if (currentHistoryFilter === "1month") {
+          const limitDate = new Date(); limitDate.setMonth(now.getMonth() + 1);
+          return bDate >= new Date(now.toDateString()) && bDate <= limitDate;
+        }
+        return true;
+      });
+
+      const rows = filteredList.length === 0 ? `<tr><td colspan="5"><div class="empty-state"><strong>No booking history in this period</strong></div></td></tr>` :
+        filteredList.map((b) => {
+          const displayStatus = getBookingDisplayStatus(b);
+          const pillClass =
+            displayStatus === "Checked In" ? "checked" :
+              displayStatus === "Missed" ? "missed" :
+                displayStatus === "Upcoming" ? "upcoming" :
+                  displayStatus === "Ongoing" ? "ongoing" : "";
+
+          const mediaVal = getBookingMediaValue(b);
+
+          return `<tr>
+              <td>${dateLabel(b.date)}</td>
+              <td style="display:flex; align-items:center; gap:12px;">
+                <span style="font-size:24px; width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; background:#f1f5f9; border-radius:10px; overflow:hidden; flex-shrink:0;">
+                  ${renderActivityMedia(mediaVal, false)}
+                </span>
+                <strong>${b.activityName}</strong>
+              </td>
+              <td>${b.timeSlot || '—'}</td>
+              <td><span class="status-pill ${pillClass}">${displayStatus}</span></td>
+              <td><button class="small-button" type="button" data-detail="${b.ActivityID}" data-return-to="history">View</button></td>
+            </tr>`;
+        }).join("");
+
+      frame(`<section class="content-panel">
+          <div class="panel-toolbar">
+            <button class="back-button" type="button" data-page="dashboard">← Back</button>
+            <div style="display:flex; gap:8px; margin-left:auto;">
+              <button type="button" data-filter="all" class="small-button" style="${currentHistoryFilter === 'all' ? 'background:#3b82f6; color:#fff;' : ''}">All</button>
+              <button type="button" data-filter="7days" class="small-button" style="${currentHistoryFilter === '7days' ? 'background:#3b82f6; color:#fff;' : ''}">Next 7 Days</button>
+              <button type="button" data-filter="1month" class="small-button" style="${currentHistoryFilter === '1month' ? 'background:#3b82f6; color:#fff;' : ''}">Next 1 Month</button>
+            </div>
+          </div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Date</th><th>Activity Name</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div>
+        </section>`, "Booking History");
+    }
+
+    function renderDetail(activity, returnTo = "activities") {
+      selectedActivityId = activity.id;
+      detailReturnPage = returnTo || "activities";
+      currentPage = "detail";
+
+      const isBooked = myBookings.some((b) => b.ActivityID === activity.id);
+      const isSoldOut = activity.bookingQuota <= 0;
+      const passed = isDeadlinePassed(activity.deadline);
+      const backLabel = detailReturnPage === "history"
+        ? "← Back to Booking History"
+        : detailReturnPage === "favorites"
+          ? "← Back to Favorites"
+          : "← Back to List";
+
+      const hasImage = typeof activity.icon === "string" && (
+        activity.icon.trim().startsWith("data:image") ||
+        activity.icon.trim().startsWith("http://") ||
+        activity.icon.trim().startsWith("https://")
+      );
+
+      frame(`<section class="content-panel">
+          <div class="panel-toolbar">
+            <button class="back-button" type="button" data-page="${detailReturnPage}">${backLabel}</button>
+            <span class="status-pill" style="margin-left:auto; background:#eff6ff; color:#2563eb; border:1px solid #dbeafe;">${activity.status}</span>
+          </div>
+          <div class="activity-detail" style="display:flex; flex-direction:column; gap:24px; padding:28px;">
+            
+            ${hasImage
+          ? `<div style="margin-bottom: 4px;">${renderActivityMedia(activity.icon, true)}</div>`
+          : ''
+        }
+            <div style="display:flex; align-items:center; gap:20px; border-bottom:1px solid #f1f5f9; padding-bottom:20px;">
+              ${!hasImage
+          ? `<div style="font-size:52px; width:88px; height:88px; display:flex; align-items:center; justify-content:center; background:#f8fafc; border-radius:18px; border:1px solid #e2e8f0;" aria-hidden="true">${activity.icon}</div>`
+          : ''
+        }
+              <div>
+                <span style="font-size:13px; font-weight:700; color:#3b82f6; text-transform:uppercase; letter-spacing:0.05em;">${activity.category}</span>
+                <h2 style="font-size:26px; font-weight:bold; color:#0f172a; margin:4px 0 0 0;">${activity.title}</h2>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; background:#f8fafc; padding:22px; border-radius:16px; border:1px solid #f1f5f9;">
+              <div class="detail-row" style="display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:13px; color:#64748b; font-weight:600;">📅 Date</span>
+                <strong style="font-size:16px; color:#1e293b;">${dateLabel(activity.date)}</strong>
+              </div>
+              <div class="detail-row" style="display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:13px; color:#64748b; font-weight:600;">⏰ Time Slot</span>
+                <strong style="font-size:16px; color:#1e293b;">${activity.time}</strong>
+              </div>
+              <div class="detail-row" style="display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:13px; color:#64748b; font-weight:600;">📍 Location</span>
+                <strong style="font-size:16px; color:#1e293b;">${activity.place}</strong>
+              </div>
+              <div class="detail-row" style="display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:13px; color:#64748b; font-weight:600;">👥 Remaining Quota</span>
+                <strong style="font-size:16px; color:${activity.bookingQuota > 0 ? '#10b981' : '#ef4444'};">${activity.bookingQuota} Persons</strong>
+              </div>
+              <div class="detail-row" style="display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:13px; color:#64748b; font-weight:600;">🚶‍♂️ Walk-in Quota</span>
+                <strong style="font-size:16px; color:${activity.walkinQuota > 0 ? '#d97706' : '#ef4444'};">${activity.walkinQuota} Persons</strong>
+              </div>
+              <div class="detail-row" style="display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:13px; color:#64748b; font-weight:600;">⏳ Booking Deadline</span>
+                <strong style="font-size:16px; color:${passed ? '#ef4444' : '#1e293b'};">${activity.deadline ? activity.deadline.replace('T', ' ') : 'None'} ${passed ? '(Expired)' : ''}</strong>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="font-size:18px; font-weight:bold; color:#0f172a;">Activity Description</h3>
+              <p style="font-size:15px; line-height:1.7; color:#475569; background:#ffffff; padding:18px; border-radius:12px; border:1px solid #e2e8f0; margin:0;">${activity.description}</p>
+            </div>
+
+            <div style="display: flex; gap: 14px; margin-top: 10px;">
+              <button class="primary-button" type="button" data-action="book" data-id="${activity.id}" 
+                ${isBooked || isSoldOut || passed ? 'disabled style="background:#94a3b8; cursor:not-allowed; box-shadow:none; flex:1;"' : 'style="flex:1;"'}>
+                ${isBooked ? "✓ Already Booked" : passed ? "✕ Deadline Passed" : isSoldOut ? "✕ Sold Out" : "Book Now →"}
+              </button>
+              
+              <button class="secondary-button" type="button" data-action="share" data-id="${activity.id}" style="padding: 14px 22px; border: 2px solid #dce4ff; border-radius: 12px; background: #f3f6ff; color: #4268e8; font-size: 16px; font-weight: 700;">
+                🔗 Share
+              </button>
+            </div>
+
+          </div>
+        </section>`, "Activity Details");
+    }
+
+    document.addEventListener("click", async (e) => {
+      const filterBtn = e.target.closest("[data-filter]");
+      if (filterBtn) {
+        currentHistoryFilter = filterBtn.dataset.filter;
+        renderHistoryTable();
+        return;
+      }
+
+      const actFilterBtn = e.target.closest("[data-act-filter]");
+      if (actFilterBtn) {
+        currentActivityFilter = actFilterBtn.dataset.actFilter;
+        renderActivitiesView();
+        return;
+      }
+
+      const pageBtn = e.target.closest("[data-page]");
+      if (pageBtn) {
+        const p = pageBtn.dataset.page;
+        menuOpen = false;
+        if (p === "dashboard") renderDashboard();
+        else if (p === "activities") { activitySearchQuery = ""; renderActivitiesView(); }
+        else if (p === "history") renderHistoryTable();
+        else if (p === "favorites") renderTable("favorites", activities.filter(a => favoriteIds.has(a.id)));
+        return;
+      }
+
+      const detailBtn = e.target.closest("[data-detail]");
+      if (detailBtn) {
+        const act = activities.find(i => i.id === detailBtn.dataset.detail);
+        const returnTo = detailBtn.dataset.returnTo || "activities";
+        if (act) renderDetail(act, returnTo);
+        return;
+      }
+
+      const favBtn = e.target.closest("[data-favorite]");
+      if (favBtn) {
+        const id = favBtn.dataset.favorite;
+        if (favoriteIds.has(id)) favoriteIds.delete(id); else favoriteIds.add(id);
+        showToast(favoriteIds.has(id) ? "Added to favorites" : "Removed from favorites");
+        refreshCurrentView();
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      const action = actionBtn.dataset.action;
+
+      if (action === "menu") { menuOpen = !menuOpen; refreshCurrentView(); }
+      if (action === "logout") { sessionStorage.removeItem("booking-user"); renderRoleSelection(); }
+
+      if (action === "share") {
+        const id = actionBtn.dataset.id;
+        const act = activities.find(i => i.id === id);
+        if (!act) return;
+
+        const shareTitle = `✨ Check out this activity: ${act.title}`;
+        const shareText = `Date: ${act.date} (${act.time})\nLocation: ${act.place}`;
+        const baseUrl = window.location.href.split('/').slice(0, -1).join('/');
+        const shareUrl = `${baseUrl}/share.html?id=${act.id}`;
+
+        if (navigator.share) {
+          navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(() => { });
+        } else {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            showToast("Activity link copied to clipboard!");
+          }).catch(() => {
+            showToast("Failed to copy link.");
+          });
+        }
+      }
+
+      if (action === "book") {
+        const id = actionBtn.dataset.id;
+        const act = activities.find(i => i.id === id);
+        const user = sessionStorage.getItem("booking-user");
+
+        if (!act) { showToast("Activity not found"); return; }
+        if (isDeadlinePassed(act.deadline)) {
+          showToast("Booking deadline has passed!");
+          renderDetail(act, detailReturnPage);
+          return;
+        }
+
+        try {
+          const checkQuery = query(
+            collection(db, "bookings"),
+            where("CustomerID", "==", user),
+            where("ActivityID", "==", id)
+          );
+          const existingBookings = await getDocs(checkQuery);
+
+          if (!existingBookings.empty) {
+            showToast("You have already booked this activity!");
+            return;
+          }
+
+          if (act.bookingQuota <= 0) {
+            showToast("This activity is sold out!");
+            return;
+          }
+
+          await addDoc(collection(db, "bookings"), {
+            ActivityID: id,
+            activityName: act.title,
+            date: act.date,
+            timeSlot: act.time,
+            CustomerID: user,
+            Status: "Confirmed",
+            checkedIn: false,
+            createdAt: new Date()
+          });
+
+          showToast("Booking Successful!");
+          renderHistoryTable();
+        } catch (err) {
+          showToast("Booking submission failed.");
+        }
+      }
+    });
+
+    if (sessionStorage.getItem("booking-user")) {
+      initRealtimeSync();
+      renderDashboard();
+    } else {
+      renderRoleSelection();
+    }
+  </script>
+</body>
+
+</html>
