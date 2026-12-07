@@ -1232,7 +1232,7 @@
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, width, height);
 
-          // 輸出為 JPEG 格式，品質 0.75
+          // 輸出為 JPEG 格式，品質 0.75asd
           const compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
           document.getElementById("form-img").value = compressedBase64;
 
