@@ -1156,7 +1156,7 @@
       const rawStatus = String(booking?.Status ?? booking?.status ?? "").trim();
       const lower = rawStatus.toLowerCase();
 
-      // 1. 優先以 staff 後台更新的狀態為準
+      // 1. 優先以 staff 後台更新的狀態為準asd
       if (booking?.checkedIn === true || lower === "checked in" || lower === "checked_in" || rawStatus === "已簽到") {
         return "Checked In";
       }
